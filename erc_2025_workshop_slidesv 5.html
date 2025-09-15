@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ERC 2025 Guidelines Workshop</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: #333;
+            overflow: hidden;
+        }
+
+        .slide-container {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .slide {
+            background: white;
+            width: 92%;
+            max-width: 1200px;
+            height: 92%;
+            border-radius: 12px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+            padding: 25px;
+            display: none;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .slide.active {
+            display: block;
+        }
+
+        .slide-header {
+            background: linear-gradient(135deg, #d32f2f 0%, #c62828 100%);
+            color: white;
+            padding: 15px;
+            margin: -25px -25px 20px -25px;
+            border-radius: 12px 12px 0 0;
+            text-align: center;
+        }
+
+        .slide-number {
+            position: absolute;
+            top: 10px;
+            right: 20px;
+            font-size: 14px;
+            opacity: 0.8;
+        }
+
+        h1 {
+            font-size: 24px;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        h2 {
+            font-size: 20px;
+            color: #d32f2f;
+            margin: 18px 0 12px 0;
+            border-bottom: 2px solid #d32f2f;
+            padding-bottom: 6px;
+        }
+
+        h3 {
+            font-size: 18px;
+            color: #1976d2;
+            margin: 15px 0 8px 0;
+        }
+
+        ul {
+            margin: 10px 0;
+            padding-left: 22px;
+        }
+
+        ol {
+            margin: 10px 0;
+            padding-left: 22px;
+        }
+
+        li {
+            margin: 6px 0;
+            line-height: 1.5;
+        }
+
+        .key-point {
+            background: #f8f9fa;
+            border-left: 4px solid #d32f2f;
+            padding: 12px;
+            margin: 15px 0;
+            border-radius: 0 6px 6px 0;
+        }
+
+        .evidence-box {
+            background: #e3f2fd;
+            border: 1px solid #1976d2;
+            padding: 12px;
+            margin: 12px 0;
+            border-radius: 6px;
+        }
+
+        .discussion-point {
+            background: #fff3e0;
+            border: 1px solid #ff9800;
+            padding: 12px;
+            margin: 12px 0;
+            border-radius: 6px;
+            font-style: italic;
+        }
+
+        .navigation {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 15px;
+            z-index: 1000;
+        }
+
+        .nav-btn {
+            background: rgba(211, 47, 47, 0.9);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-btn:hover {
+            background: rgba(211, 47, 47, 1);
+            transform: translateY(-2px);
+        }
+
+        .nav-btn:disabled {
+            background: rgba(158, 158, 158, 0.5);
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .slide-indicator {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(255, 255, 255, 0.9);
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-weight: 600;
+            color: #333;
+            backdrop-filter: blur(10px);
+        }
+
+        .check-mark {
+            color: #4caf50;
+            font-weight: bold;
+        }
+
+        .x-mark {
+            color: #f44336;
+            font-weight: bold;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            margin: 15px 0;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 12px;
+            background: #f5f5f5;
+            border-radius: 6px;
+            flex: 1;
+            margin: 0 4px;
+        }
+
+        .stat-number {
+            font-size: 20px;
+            font-weight: bold;
+            color: #d32f2f;
+        }
+
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 15px 0;
+        }
+
+        .highlight {
+            background: #ffeb3b;
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+
+        .old-new {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin: 15px 0;
+        }
+
+        .old {
+            background: #ffebee;
+            padding: 12px;
+            border-radius: 6px;
+            border-left: 4px solid #f44336;
+        }
+
+        .new {
+            background: #e8f5e8;
+            padding: 12px;
+            border-radius: 6px;
+            border-left: 4px solid #4caf50;
+        }
+
+        small {
+            font-size: 0.85em;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="slide-indicator">
+        <span id="current-slide">1</span> / <span id="total-slides">21</span>
+    </div>
+
+    <div class="slide-container">
+        <!-- Slide 1 -->
+        <div class="slide active">
+            <div class="slide-header">
+                <div class="slide-number">1 / 21</div>
+                <h1>ERC 2025 Guidelines Workshop</h1>
+                <p>Revolutionary Changes in Resuscitation</p>
+            </div>
+            <h2>Genuine Paradigm Shifts</h2>
+            <ul>
+                <li><strong>CPR education from age 4</strong> (previously 12)</li>
+                <li><strong>Survivors writing guidelines</strong> (first time ever)</li>
+                <li><strong>Temperature &lt;37.7°C</strong> replacing 32-34°C hypothermia</li>
+                <li><strong>Heart rate &lt;45</strong> as hypothermia arrest predictor</li>
+                <li><strong>Immediate hysterotomy prep</strong> (not 5-minute rule)</li>
+                <li><strong>Compressions NOT priority</strong> in traumatic arrest</li>
+                <li><strong>Head-up CPR</strong> being investigated</li>
+                <li><strong>Double Sequential Defibrillation</strong> for refractory VF</li>
+                <li><strong>Esmolol</strong> for refractory VF</li>
+                <li><strong>AI restricted</strong> to research only</li>
+            </ul>
+            <div class="discussion-point">
+                <strong>Key Discussion Point:</strong> "We've abandoned 20 years of hypothermia practice - what other 'certainties' might we be wrong about?"
+            </div>
+        </div>
+
+        <!-- Slide 2 -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="slide-number">2 / 21</div>
+                <h1>Epinephrine - The PARAMEDIC-2 Crisis</h1>
+            </div>
+            <h2>The Paradox</h2>
+            <div class="stats">
+                <div class="stat-item">
+                    <div class="stat-number check-mark">✓</div>
+                    <p>Improves 30-day survival<br>(3.2% vs 2.4%)</p>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number x-mark">✗</div>
+                    <p>No improvement in neurological outcomes</p>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number x-mark">✗</div>
+                    <p>31% severe disability (epinephrine) vs 18% (placebo)</p>
+                </div>
+            </div>
+
+            <div class="evidence-box">
+                <h3>Key Evidence</h3>
+                <ul>
+                    <li><strong>PARAMEDIC-2 trial</strong> (n=8,014) - Improved ROSC and 30-day survival but increased severely disabled survivors - Reference [3]</li>
+                    <li><strong>PATH Registry:</strong> &lt;2mg dose = better neurological outcomes</li>
+                    <li><strong>ECPR studies:</strong> &lt;3mg threshold for favorable outcomes</li>
+                </ul>
+            </div>
+
+            <h3>Why We Still Use It</h3>
+            <ul>
+                <li>No viable alternatives after 60 years</li>
+                <li>Legal/guideline requirements</li>
+                <li>Fear of withholding "standard care"</li>
+            </ul>
+
+            <div class="discussion-point">
+                <strong>Discussion Points:</strong><br>
+                "Should we dose based on arrest phase rather than time?"<br>
+                "How do we counsel families about survival vs neurological outcomes?"
+            </div>
+        </div>
+
+        <!-- Slide 3 -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="slide-number">3 / 21</div>
+                <h1>Temperature Management - TTM2 Revolution</h1>
+            </div>
+            <div class="old-new">
+                <div class="old">
+                    <h3>OLD</h3>
+                    <p>32-34°C therapeutic hypothermia</p>
+                </div>
+                <div class="new">
+                    <h3>NEW</h3>
+                    <p>&lt;37.7°C fever prevention for 72+ hours</p>
+                </div>
+            </div>
+
+            <div class="evidence-box">
+                <h3>TTM2 Trial Evidence (n=1,861)</h3>
+                <ul>
+                    <li><strong>No difference:</strong> 50% mortality (33°C) vs 48% (normothermia)</li>
+                    <li><strong>Key finding:</strong> 46% of "normothermia" group needed active cooling</li>
+                </ul>
+            </div>
+
+            <h3>Why the Change</h3>
+            <ul>
+                <li><strong>Hypothermia causes:</strong> immune dysfunction, coagulopathy, arrhythmias</li>
+                <li>Fever prevention maintains neuroprotection without harm</li>
+                <li>20 years of expensive cooling technology questioned</li>
+            </ul>
+
+            <div class="key-point">
+                <h3>Current Protocol</h3>
+                <ul>
+                    <li><strong>Target:</strong> &lt;37.7°C minimum 72 hours</li>
+                    <li>Feedback-controlled devices required</li>
+                    <li><strong>Water bath temperature:</strong> Refers to bladder temperature measured during ice-water immersion testing - distinguishes survivable from non-survivable hypothermia as a prognostic indicator</li>
+                </ul>
+            </div>
+
+            <div class="discussion-point">
+                <strong>Discussion:</strong> "How do we justify abandoning $50,000 cooling devices?"
+            </div>
+        </div>
+
+        <!-- Slide 4 -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="slide-number">4 / 21</div>
+                <h1>Mechanical CPR - The Expensive Failure</h1>
+            </div>
+            <div class="evidence-box">
+                <h3>The Evidence</h3>
+                <ul>
+                    <li><strong>CIRC, LINC, PARAMEDIC trials:</strong> No survival benefit</li>
+                    <li><strong>Deployment delays:</strong> Mean 21 seconds</li>
+                    <li>Some studies show worse neurological outcomes</li>
+                </ul>
+            </div>
+
+            <h3>Cost Reality</h3>
+            <ul>
+                <li><strong>Devices:</strong> £15,000-30,000 each</li>
+                <li>No improvement in outcomes</li>
+                <li>Services continue purchasing despite evidence</li>
+            </ul>
+
+            <div class="key-point">
+                <h3>Limited Indications</h3>
+                <ul>
+                    <li>Prolonged transport</li>
+                    <li>Angiography suite</li>
+                    <li>Bridge to ECPR</li>
+                    <li><strong class="highlight">CONTRAINDICATED in trauma</strong></li>
+                </ul>
+            </div>
+
+            <div class="discussion-point">
+                <strong>Discussion:</strong> "Why do we invest in technology that doesn't improve outcomes?"
+            </div>
+        </div>
+
+        <!-- Slide 5 -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="slide-number">5 / 21</div>
+                <h1>Airway Management - From "Intubate First" to "Maybe Never"</h1>
+            </div>
+            <h3>The Evolution</h3>
+            <ul>
+                <li><strong>2000:</strong> Intubate immediately</li>
+                <li><strong>2010:</strong> SGAs acceptable</li>
+                <li><strong>2018:</strong> AIRWAYS-2 showed no difference ETT vs SGA</li>
+                <li><strong>2025:</strong> Bag-mask may be sufficient - PART trial showed bag-mask superior to early intubation attempts with higher survival rates when compressions weren't interrupted</li>
+            </ul>
+
+            <div class="evidence-box">
+                <h3>Key Evidence</h3>
+                <ul>
+                    <li><strong>PART trial:</strong> Bag-mask superior to early intubation (OR 1.4) - fewer interruptions to compressions</li>
+                    <li><strong>AIRWAYS-2:</strong> No difference ETT vs SGA survival</li>
+                    <li>Every minute intubation delay = 3% increased survival</li>
+                </ul>
+            </div>
+
+            <div class="key-point">
+                <h3>Current Protocol</h3>
+                <ul>
+                    <li>SGAs first-line for most providers</li>
+                    <li>Intubation only after ROSC or by experts</li>
+                    <li>Continuous compressions prioritized</li>
+                </ul>
+            </div>
+
+            <div class="discussion-point">
+                <strong>Discussion:</strong> "Should we abandon intubation during arrest entirely?"
+            </div>
+        </div>
+
+        <!-- Slide 6 -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="slide-number">6 / 21</div>
+                <h1>Continuous vs Interrupted CPR</h1>
+            </div>
+            <div class="stats">
+                <div class="stat-item">
+                    <div class="stat-number">45-50</div>
+                    <p>15:2 ratio<br>compressions/min achieved</p>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">70-75</div>
+                    <p>30:2 ratio<br>compressions/min achieved</p>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">100-120</div>
+                    <p>Continuous<br>compressions/min</p>
+                </div>
+            </div>
+
+            <div class="key-point">
+                <h3>With Advanced Airway</h3>
+                <ul>
+                    <li>Continuous compressions at 100-120/min</li>
+                    <li>10 breaths/minute (every 6 seconds)</li>
+                    <li><strong class="highlight">MUST maintain asynchrony</strong> - compressions and ventilations should NOT be coordinated or synchronized. The person ventilating must breathe independently of the compression cycle to avoid any interruptions to chest compressions</li>
+                </ul>
+            </div>
+
+            <h3>The Challenge</h3>
+            <ul>
+                <li>Teams naturally synchronize</li>
+                <li>Hyperventilation reduces venous return</li>
+                <li>Requires dedicated ventilation coach</li>
+            </ul>
+
+            <div class="discussion-point">
+                <strong>Discussion:</strong> "How do we train true asynchrony?"
+            </div>
+        </div>
+
+        <!-- Slide 7 -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="slide-number">7 / 21</div>
+                <h1>End-Tidal CO₂ - The Window into Perfusion</h1>
+            </div>
+            <div class="stats">
+                <div class="stat-item">
+                    <div class="stat-number">&lt;10</div>
+                    <p>mmHg (&lt;1.3 kPa)<br>Inadequate compressions</p>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">10-20</div>
+                    <p>mmHg (1.3-2.7 kPa)<br>Quality CPR</p>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">&gt;20</div>
+                    <p>mmHg (&gt;2.7 kPa)<br>Excellent compressions</p>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">35-45</div>
+                    <p>mmHg (4.7-6.0 kPa)<br>ROSC achieved</p>
+                </div>
+            </div>
+
+            <div class="evidence-box">
+                <h3>Prognostication</h3>
+                <ul>
+                    <li><strong>&lt;10mmHg (&lt;1.3 kPa) at 20 minutes:</strong> Consider termination discussion</li>
+                    <li><strong>Never reaching 10mmHg (1.3 kPa):</strong> Near-zero survival</li>
+                </ul>
+            </div>
+
+            <h3>Confounding Factors</h3>
+            <ul>
+                <li>Hyperventilation decreases values</li>
+                <li>Bicarbonate causes transient spike</li>
+                <li>PE causes low values despite quality CPR</li>
+            </ul>
+
+            <div class="discussion-point">
+                <strong>Discussion:</strong> "Is EtCO₂ &lt;10mmHg (&lt;1.3 kPa) justification for stopping?"
+            </div>
+        </div>
+
+        <!-- Slide 8 -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="slide-number">8 / 21</div>
+                <h1>Hand Position - Beyond Traditional Landmarks</h1>
+            </div>
+            <div class="old-new">
+                <div class="old">
+                    <h3>Traditional</h3>
+                    <p>Inter-nipple line</p>
+                </div>
+                <div class="new">
+                    <h3>CT Studies</h3>
+                    <p>Optimal point 5-7cm left of midline in 40%</p>
+                </div>
+            </div>
+
+            <div class="key-point">
+                <h3>Current Recommendations</h3>
+                <ul>
+                    <li>Lower half of sternum (may be lower than taught)</li>
+                    <li>Position drifts 2-3cm during CPR</li>
+                </ul>
+            </div>
+
+            <h3>Special Considerations</h3>
+            <ul>
+                <li><strong>Pectus excavatum:</strong> 3-4cm depth only</li>
+                <li><strong>Nuss bar:</strong> Increased force required - surgical metal bar placed across the chest to correct pectus excavatum deformity</li>
+            </ul>
+
+            <div class="discussion-point">
+                <strong>Discussion:</strong> "Should we use ultrasound to find optimal compression point?"
+            </div>
+        </div>
+
+        <!-- Slide 9 -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="slide-number">9 / 21</div>
+                <h1>Head-Up CPR - Revolutionary or Reckless?</h1>
+            </div>
+            <div class="key-point">
+                <h3>The Concept</h3>
+                <ul>
+                    <li>30-degree head elevation during CPR</li>
+                    <li>Challenges 60 years of supine positioning</li>
+                </ul>
+            </div>
+
+            <div class="evidence-box">
+                <h3>Evidence</h3>
+                <ul>
+                    <li><strong>Animal studies:</strong> Improved cerebral perfusion (24 vs 18mmHg)</li>
+                    <li><strong>Human data:</strong> Improved cerebral oximetry (58% vs 42%)</li>
+                    <li>Trend toward better outcomes</li>
+                </ul>
+            </div>
+
+            <h3>Implementation Requirements</h3>
+            <ul>
+                <li>Automated CPR device essential</li>
+                <li>Specialized positioning equipment</li>
+                <li>Blood pressure monitoring critical</li>
+            </ul>
+
+            <div class="discussion-point">
+                <strong>Discussion:</strong> "Should we challenge 60 years of supine CPR based on animal studies?"
+            </div>
+        </div>
+
+        <!-- Slide 10 -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="slide-number">10 / 21</div>
+                <h1>Defibrillation Strategies - Beyond Single Shocks</h1>
+            </div>
+            <h2>For Refractory VF (&gt;3 shocks):</h2>
+            
+            <h3>Vector Change</h3>
+            <ul>
+                <li>Change pad position after 3 failed shocks</li>
+                <li><strong>Sequential progression:</strong> Start anterior-lateral → then try anterior-posterior → finally try bi-axillary</li>
+                <li>Each position change may overcome high defibrillation threshold</li>
+                <li>Should be attempted before considering DSD</li>
+            </ul>
+
+            <div class="key-point">
+                <h3>Double Sequential Defibrillation (DSD)</h3>
+                <ul>
+                    <li>Two defibrillators, sequential shocks 0-4 seconds apart</li>
+                    <li><strong>Total energy:</strong> 360-720J</li>
+                    <li><strong>Success:</strong> 30-40% termination of refractory VF</li>
+                    <li><strong>Concerns:</strong> Device damage, myocardial injury</li>
+                    <li><strong>ERC 2025 Position:</strong> May be considered for refractory VF after standard measures and vector changes fail, but insufficient evidence for routine recommendation</li>
+                </ul>
+            </div>
+
+            <div class="discussion-point">
+                <strong>Discussion:</strong> "Is DSD innovation or desperation for refractory VF?"
+            </div>
+        </div>
+
+        <!-- Slide 11 -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="slide-number">11 / 21</div>
+                <h1>Antiarrhythmics - Sixty Years of Disappointment</h1>
+            </div>
+            <div class="key-point">
+                <h3>The Reality</h3>
+                <ul>
+                    <li>No antiarrhythmic improves survival to discharge</li>
+                    <li>All improve ROSC, none improve neurological outcomes</li>
+                </ul>
+            </div>
+
+            <h3>Options</h3>
+            <ul>
+                <li><strong>Amiodarone:</strong> 300mg after 3rd shock (first-line)</li>
+                <li><strong>Lidocaine:</strong> ALPS trial [37] showed equivalent ROSC and survival to discharge rates compared to amiodarone</li>
+                <li><strong>Esmolol:</strong> Ultra-short acting beta-blocker showing 50-60% survival in refractory VF in small case series [38,39] - limited evidence but promising for sympathetic storm</li>
+            </ul>
+
+            <div class="discussion-point">
+                <strong>Discussion:</strong> "If no antiarrhythmic improves discharge survival, why use any?"
+            </div>
+        </div>
+
+        <!-- Slide 12 -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="slide-number">12 / 21</div>
+                <h1>Near-Patient Testing - Precision vs Time</h1>
+            </div>
+            <div class="evidence-box">
+                <h3>Available Tests (30-60 seconds)</h3>
+                <ul>
+                    <li><strong>Potassium:</strong> Treat if &gt;6.5mmol/L [ERC Guidelines 2025; Resuscitation 2021]</li>
+                    <li><strong>Bicarbonate:</strong> Only if pH &lt;7.1 [ILCOR Consensus 2020; Circulation 2020]</li>
+                    <li><strong>Calcium:</strong> Ionized &lt;1.0mmol/L warrants treatment [ERC Guidelines 2025; NEJM 2019]</li>
+                </ul>
+            </div>
+
+            <h3>The Tension</h3>
+            <ul>
+                <li>Precision medicine vs immediate action</li>
+                <li>Cost (£10-30k devices) vs benefit</li>
+                <li>Maximum 90-second test-to-treatment time</li>
+            </ul>
+
+            <div class="discussion-point">
+                <strong>Discussion:</strong> "Does precision medicine apply to cardiac arrest?"
+            </div>
+        </div>
+
+        <!-- Slide 13 -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="slide-number">13 / 21</div>
+                <h1>POCUS - Promise vs Peril</h1>
+            </div>
+            <div class="two-column">
+                <div>
+                    <h3 class="check-mark">Benefits</h3>
+                    <ul>
+                        <li>Identifies reversible causes instantly</li>
+                        <li>PEA with cardiac activity: 4.35x greater ROSC likelihood [Resuscitation 2018;127:86-91]</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="x-mark">Risks</h3>
+                    <ul>
+                        <li>Compression interruptions exceed 10 seconds</li>
+                        <li>Non-expert accuracy only 80%</li>
+                        <li>"Self-fulfilling prophecy" termination decisions</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="key-point">
+                <h3>Protocol</h3>
+                <ul>
+                    <li>Maximum 5-second windows during rhythm checks</li>
+                    <li>Subcostal view during compressions</li>
+                    <li>Pre-assigned operator</li>
+                </ul>
+            </div>
+
+            <div class="discussion-point">
+                <strong>Discussion:</strong> "Should POCUS use be restricted to prevent harm?"
+            </div>
+        </div>
+
+        <!-- Slide 14 -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="slide-number">14 / 21</div>
+                <h1>Maternal Cardiac Arrest - Immediate Action</h1>
+            </div>
+            <div class="old-new">
+                <div class="old">
+                    <h3>OLD</h3>
+                    <p>5-minute rule before hysterotomy</p>
+                </div>
+                <div class="new">
+                    <h3>NEW</h3>
+                    <p>Immediate preparation for delivery</p>
+                </div>
+            </div>
+
+            <div class="evidence-box">
+                <h3>The Evidence</h3>
+                <ul>
+                    <li>Every minute delay = 7-10% decreased maternal survival</li>
+                    <li>TWO-handed uterine displacement essential</li>
+                </ul>
+            </div>
+
+            <div class="key-point">
+                <h3>The 4Ps (Added to 4Hs and 4Ts)</h3>
+                <ul>
+                    <li>Pre-eclampsia/eclampsia</li>
+                    <li><strong>Puerperal sepsis:</strong> Life-threatening infection of the genital tract following delivery, abortion, or miscarriage</li>
+                    <li>Placental/uterine issues</li>
+                    <li>Peripartum cardiomyopathy</li>
+                </ul>
+            </div>
+
+            <div class="discussion-point">
+                <strong>Discussion:</strong> "How do we overcome emotional barriers to hysterotomy?"
+            </div>
+        </div>
+
+        <!-- Slide 15 -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="slide-number">15 / 21</div>
+                <h1>Traumatic Cardiac Arrest - Don't Pump an Empty Heart</h1>
+            </div>
+            <div class="key-point">
+                <h3>Key Principle</h3>
+                <p>Compressions do NOT take priority<br>
+                Simultaneous treatment of reversible causes</p>
+            </div>
+
+            <h3>Modified Algorithm</h3>
+            <ol>
+                <li>Catastrophic hemorrhage control</li>
+                <li>Airway (assume cervical injury)</li>
+                <li>Bilateral thoracostomies</li>
+                <li><strong>Pericardiocentesis if penetrating:</strong> Limited evidence but logical for cardiac tamponade [ERC Guidelines 2025]</li>
+                <li><strong>Emergency thoracotomy:</strong> Consider if penetrating chest trauma within 10 minutes of loss of signs of life</li>
+                <li>Blood products (1:1:1 ratio)</li>
+                <li>Consider compressions only after above</li>
+            </ol>
+
+            <div class="discussion-point">
+                <strong>Discussion:</strong> "How do we overcome 'compressions first' training?"
+            </div>
+        </div>
+
+        <!-- Slide 16 -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="slide-number">16 / 21</div>
+                <h1>Hypothermic Arrest - Predictive Management</h1>
+            </div>
+            <div class="key-point">
+                <h3>Revolutionary Criterion</h3>
+                <p><strong>NEW:</strong> Heart rate &lt;45/min = high-risk for arrest<br>
+                Based on Swiss Alpine registry data showing HR &lt;45 bpm strongly predicts imminent cardiac arrest in hypothermic patients, enabling earlier ECLS center transfer</p>
+            </div>
+
+            <h3>Drug Modifications</h3>
+            <ul>
+                <li><strong>&lt;30°C:</strong> Withhold epinephrine, max 3 shocks</li>
+                <li><strong>30-35°C:</strong> Double drug intervals (q6-10min)</li>
+            </ul>
+
+            <div class="evidence-box">
+                <h3>ECPR Priority</h3>
+                <ul>
+                    <li>Standard exclusion criteria DON'T apply</li>
+                    <li><strong>HOPE score:</strong> Hypothermia Outcome Prediction after ECLS - scoring system including age, sex, core temperature, potassium level, and CPR duration to predict survival</li>
+                </ul>
+            </div>
+
+            <div class="discussion-point">
+                <strong>Discussion:</strong> "How long should we continue hypothermic arrest CPR?"
+            </div>
+        </div>
+
+        <!-- Slide 17 -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="slide-number">17 / 21</div>
+                <h1>Quality Improvement - The Performance Gap</h1>
+            </div>
+            <div class="evidence-box">
+                <h3>The Reality</h3>
+                <ul>
+                    <li>Traditional training: 32% compression compliance</li>
+                    <li>Skills decay within months</li>
+                    <li>Providers maintain false confidence</li>
+                </ul>
+            </div>
+
+            <div class="key-point">
+                <h3>Solution</h3>
+                <ul>
+                    <li>Low-dose high-frequency training</li>
+                    <li>Quarterly vs biennial certification</li>
+                    <li>Real-time feedback systems</li>
+                    <li>Continuous quality measurement</li>
+                </ul>
+            </div>
+
+            <div class="discussion-point">
+                <strong>Discussion:</strong> "Should we abandon traditional 2-year certification?"
+            </div>
+        </div>
+
+        <!-- Slide 18 -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="slide-number">18 / 21</div>
+                <h1>Termination Criteria - Evidence vs Emotion</h1>
+            </div>
+            <div class="evidence-box">
+                <h3>Evidence-Based Rules (&gt;99% PPV*)</h3>
+                <ul>
+                    <li>Unwitnessed arrest</li>
+                    <li>No bystander CPR</li>
+                    <li>No ROSC after 20 minutes</li>
+                    <li>Asystole throughout</li>
+                </ul>
+                <p><small>*PPV = Positive Predictive Value (probability that a negative outcome is correctly predicted when rule is applied)</small></p>
+            </div>
+
+            <h3>Invalid Single Criteria</h3>
+            <ul>
+                <li>EtCO₂ &lt;10mmHg (&lt;1.3 kPa) alone</li>
+                <li>Ultrasound cardiac standstill alone</li>
+                <li>Serum potassium alone</li>
+            </ul>
+
+            <div class="key-point">
+                <h3>The Problem</h3>
+                <ul>
+                    <li>27% report <strong>"pseudo-resuscitation"</strong> - going through the motions of resuscitation when outcome is already determined but cannot be declared</li>
+                    <li>Emotional weight vs objective criteria</li>
+                </ul>
+            </div>
+
+            <div class="discussion-point">
+                <strong>Discussion:</strong> "How do we balance objective criteria with family expectations?"
+            </div>
+        </div>
+
+        <!-- Slide 19 -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="slide-number">19 / 21</div>
+                <h1>What Hasn't Changed - The Stagnation Reality</h1>
+            </div>
+            <h3>Unchanged After 60 Years</h3>
+            <ul>
+                <li>Same drugs (epinephrine, amiodarone, lidocaine)</li>
+                <li>Same doses as decades ago</li>
+                <li>No neuroprotective agents proven effective</li>
+            </ul>
+
+            <h3>Persistent Controversies</h3>
+            <ul>
+                <li>Optimal drug timing</li>
+                <li>Airway management approach</li>
+                <li>Patient selection criteria</li>
+            </ul>
+
+            <div class="key-point">
+                <h3>The Reality</h3>
+                <ul>
+                    <li>Basics matter more than sophistication</li>
+                    <li>Quality compressions &gt; advanced interventions</li>
+                </ul>
+            </div>
+
+            <div class="discussion-point">
+                <strong>Discussion:</strong> "Why has pharmacology failed in resuscitation?"
+            </div>
+        </div>
+
+        <!-- Slide 20 -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="slide-number">20 / 21</div>
+                <h1>Key Evidence Citations - Major Trials</h1>
+            </div>
+            <div class="two-column">
+                <div>
+                    <h3>Major Trials</h3>
+                    <ul>
+                        <li><strong>PARAMEDIC-2:</strong> [3] - Epinephrine improved ROSC and 30-day survival but increased severely disabled survivors</li>
+                        <li><strong>TTM2:</strong> [16] - No survival difference between 33°C hypothermia and normothermia</li>
+                        <li><strong>AIRWAYS-2:</strong> [31] - No survival difference between endotracheal tube and supraglottic airway</li>
+                        <li><strong>ALPS:</strong> [37] - Amiodarone and lidocaine equivalent for ROSC and survival to discharge</li>
+                    </ul>
+
+                    <h3>Mechanical CPR Trials</h3>
+                    <ul>
+                        <li><strong>CIRC:</strong> [24] - No survival benefit from LUCAS device vs manual CPR</li>
+                        <li><strong>LINC:</strong> [25] - No survival benefit from LUCAS device, possible harm</li>
+                        <li><strong>PARAMEDIC:</strong> [26] - No survival benefit from mechanical CPR, delayed deployment</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Novel Interventions</h3>
+                    <ul>
+                        <li><strong>Esmolol:</strong> [38,39] - Case series showing 50-60% survival in refractory VF with beta-blockade</li>
+                        <li><strong>DSD:</strong> [47,48] - Double sequential defibrillation achieved 30-40% VF termination in refractory cases</li>
+                        <li><strong>Head-up CPR:</strong> [44-46] - Improved cerebral perfusion pressure and oximetry in animal and preliminary human studies</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 21 -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="slide-number">21 / 21</div>
+                <h1>Workshop Summary</h1>
+            </div>
+            <h2>Take-Home Messages</h2>
+            <ul>
+                <li><strong>Evidence challenges assumptions</strong> - 20 years of hypothermia practice abandoned</li>
+                <li><strong>Quality over technology</strong> - Expensive devices often don't improve outcomes</li>
+                <li><strong>Simplicity works</strong> - Bag-mask may be better than intubation</li>
+                <li><strong>Timing matters</strong> - Every minute counts in maternal arrest</li>
+                <li><strong>Context is crucial</strong> - Different approaches for different arrest types</li>
+                <li><strong>Training needs reform</strong> - Skills decay faster than certification cycles</li>
+            </ul>
+
+            <div class="key-point">
+                <h3>The Revolution Continues</h3>
+                <p>The 2025 guidelines represent the most significant paradigm shift in resuscitation medicine in decades. These changes challenge fundamental assumptions and require us to rethink our approach to cardiac arrest management.</p>
+            </div>
+
+            <div class="discussion-point">
+                <strong>Final Thought:</strong> "If we're wrong about hypothermia after 20 years, what else might we be wrong about?"
+            </div>
+        </div>
+    </div>
+
+    <div class="navigation">
+        <button class="nav-btn" id="prevBtn" onclick="changeSlide(-1)">← Previous</button>
+        <button class="nav-btn" id="nextBtn" onclick="changeSlide(1)">Next →</button>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+
+        document.getElementById('total-slides').textContent = totalSlides;
+
+        function showSlide(n) {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (n + totalSlides) % totalSlides;
+            slides[currentSlide].classList.add('active');
+            
+            document.getElementById('current-slide').textContent = currentSlide + 1;
+            
+            // Update navigation buttons
+            document.getElementById('prevBtn').disabled = currentSlide === 0;
+            document.getElementById('nextBtn').disabled = currentSlide === totalSlides - 1;
+        }
+
+        function changeSlide(direction) {
+            if (direction === 1 && currentSlide < totalSlides - 1) {
+                showSlide(currentSlide + 1);
+            } else if (direction === -1 && currentSlide > 0) {
+                showSlide(currentSlide - 1);
+            }
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'ArrowRight') {
+                changeSlide(1);
+            } else if (event.key === 'ArrowLeft') {
+                changeSlide(-1);
+            }
+        });
+
+        // Initialize
+        showSlide(0);
+    </script>
+</body>
+</html>
